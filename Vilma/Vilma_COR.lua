@@ -556,32 +556,64 @@ function file_unload()
     add_to_chat(140, "Unloading Vilma's COR gearswap.")
 end
 
+
+-- Weather x1 is 10%
+-- Day is 10%
+-- Weather x1 + Day is 20%
+-- Weather x2 is 25%
+-- Weather x2 + Day is 35%
+-- Weather x2 + anti day is 15%
+-- Sash is 1-15% dependent on distance, so we want sash when it's better than single weather, or day, but not both
 function use_obi(spell, equip_set)
     local use_obi = false
+    local use_sash = false
     -- first check to see if any elemental obi rule matches
     if (spell.name == "Leaden Salute") then
         spell.element = "Dark"
     end
-    if(S{world.day_element, world.weather_element}:contains(spell.element)) then
-        -- If at least one matches, try to find out if there is also a weak element involved
-        if (world.weather_element == elements.weak_against[spell.element] ) then
-            -- If weak weather is involved, but it is only single weather, check to see if use_on_single_conflict is set to true
-            if (world.weather_id % 2 == 0 and elements.use_on_single_conflict) then
-                use_obi = true
-            end
-        elseif (world.day_element == elements.weak_against[spell.element]) then
-            -- If weak day is involved check for double weather or single weather + use_on_single_conflict set to true
-            if (world.weather_id % 2 == 1 or ( elements[use_on_single_conflict] and world.weather_id % 2 == 0) ) then
-                use_obi = true
-            end
-        else
-            use_obi = true
-        end
+
+    if (spell.element == world.weather_element and world.weather_intensity == 2) then --25+
+        use_obi = true
     end
+
+    if (spell.element == world.weather_element and spell.element == world.day_element) then --20+
+        use_obi = true
+    end
+
+    if (use_obi == false and spell.target.distance < (8 + spell.target.model_size)) then
+        use_sash = true
+        add_to_chat(140, "Using Orpheus Sash for distance bonus")
+    end
+
+    if (spell.element == world.weather_element or spell.element == world.day_element) then --10+
+        use_obi = true
+    end
+
+
+
+    -- if(S{world.day_element, world.weather_element}:contains(spell.element)) then
+    --     -- If at least one matches, try to find out if there is also a weak element involved
+    --     if (world.weather_element == elements.weak_against[spell.element] ) then
+    --         -- If weak weather is involved, but it is only single weather, check to see if use_on_single_conflict is set to true
+    --         if (world.weather_id % 2 == 0 and elements.use_on_single_conflict) then
+    --             use_obi = true
+    --         end
+    --     elseif (world.day_element == elements.weak_against[spell.element]) then
+    --         -- If weak day is involved check for double weather or single weather + use_on_single_conflict set to true
+    --         if (world.weather_id % 2 == 1 or ( elements[use_on_single_conflict] and world.weather_id % 2 == 0) ) then
+    --             use_obi = true
+    --         end
+    --     else
+    --         use_obi = true
+    --     end
+    -- end
  
     if (use_obi) then
         equip_set =  set_combine(equip_set, {waist="Hachirin-no-obi"})
-        -- equip_set = set_combine(equip_set, sets.midcast_ElementalDay)
+    end
+
+    if (use_sash) then
+        equip_set = set_combine(equip_set, {waist="Orpheus Sash"})
     end
  
     return equip_set
