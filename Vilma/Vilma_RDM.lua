@@ -37,7 +37,7 @@ staff1="Raetic Staff +1"
 MerlinicHoodAcc={name="Merlinic Hood"}
 SucellosMND={ name="Sucellos's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Cure" potency +10%','Damage taken-5%',}}
 -- SucellosINT={ name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+9','"Mag.Atk.Bns."+10',}}
-
+SucellosWS={ name="Sucellos's Cape", augments={'STR+20','Accuracy+20 Attack+20','Evasion+15','Weapon skill damage+10%','STR+10',}}
 	sets.precast = {}
 	sets.midcast = {}
 	sets.aftercast = {}
@@ -181,8 +181,7 @@ SucellosMND={ name="Sucellos's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.
 	    ring1="Epaminondas's Ring",
 	    ring2="Rufescent Ring",
 	    back="Sucellos's Cape",
-	    -- waist="Orpheus's Sash",
-	    waist="Sacro Cord",
+	    waist="Orpheus's Sash",
 	    legs="Amalric Slops +1",
 	    feet="Vitiation Boots +3"
 	}
@@ -204,16 +203,15 @@ SucellosMND={ name="Sucellos's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.
 	}
 
 	sets.WS.SavageBlade = {
-	    head="Viti. Chapeau +2",
+	    head="Viti. Chapeau +3",
 	    neck="Republican platinum medal",
 	    ear1="Moonshade Earring",
-	    ear2="Malignance Earring",
+	    ear2="Alabaster Earring",
 	    body="Nyame Mail",
-	    hands="Nyame Gauntlets",
+	    hands="Atrophy Gloves +4",
 	    ring1="Epaminondas's Ring",
-	    -- ring2="Sroda Ring",
-		-- ring2=""
-	    -- back="Sucellos's Cape",
+	    ring2="Sroda Ring",
+	    back=SucellosWS,
 	    waist="Sailfi Belt +1",
 	    legs="Nyame Flanchard",
 	    feet="Nyame Sollerets"
