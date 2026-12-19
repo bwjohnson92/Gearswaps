@@ -74,23 +74,38 @@ function get_sets()
 		ammo="Incantor Stone",
 		head="Carmine Mask",
 		neck="Voltsurge Torque", ear1="Etiolation Earring", ear2="Loquacious Earring",
-		hands="Leyline Gloves",ring1="Kishar Ring",ring2="Weatherspoon Ring +1",
-		legs="Psycloth Lappas",feet="Carmine Greaves"
+		hands="Leyline Gloves",ring1="Kishar Ring",ring2="Naji's Loop",
+		legs="Carmine Cuisses +1",feet="CHevalier's sabatons +3",
+		back="Moonbeam Cape"
 	}
 
 	sets.Enmity = {
-		body="Chevalier's Cuirass +1",
-		legs="Caballarius Cuisses",
-		back="Agema Cape"
+		ammo="Staunch Tathlum +1",
+		neck="Moonlight necklace",
+		body="Emet harness +1",
+		hands="Souveran handschuhs +1",
+		legs="Carmine Cuisses +1",
+		feet="Chevalier's sabatons +3",
+		back="Rudianos's Mantle",
+		left_ear="Cryptic Earring",
+		right_ear="Trux Earring",
+		ring2="Murky Ring"
+
+
 	}
 
 	sets.Phalanx = {
 		head="Sakpata's Helm",
 		body="Sakpata's Plate",
+		hands="Souveran Handschuhs +1",
 		legs = "Sakpata's Cuisses",
 		feet = "Souveran Schuhs",
-		back="Weard Mantle",
-		waist="Rumination Sash",
+		left_ear="Mimir Earring",
+		right_ear="Andoaa Earring",
+		ring1="Gelatinous Ring +1",
+		ring2="Murky Ring",
+		back="Rudianos's Mantle",
+		waist="Audumbla Sash"
 	}
 
 	sets.PhalanxIdle = set_combine(sets.Phalanx, {
@@ -99,21 +114,19 @@ function get_sets()
 	})
 
 	sets.Engaged = {
-	    ammo="Eluder's Sachet",
+	    ammo="Coiste Bodhar",
 	    head={ name="Sakpata's Helm", augments={'Path: A',}},
-	    body="Sakpata's Plate",
+	    body="Sakpata's breastplate",
 	    hands="Sakpata's Gauntlets",
 	    legs="Sakpata's Cuisses",
 	    feet="Sakpata's Leggings",
-	    -- neck="Asperity Necklace",
-	    neck="Loricate Torque +1",
-	    -- waist="Sailfi Belt +1",
-	    waist="Flume Belt +1",
-	    left_ear="Cessance Earring",
+	    neck="Lissome Necklace",
+	    waist="Sailfi Belt +1",
+	    left_ear="Alabaster Earring",
 	    right_ear="Telos Earring",
 	    left_ring="Petrov Ring",
 	    right_ring="Apate Ring",
-	    back={ name="Mecisto. Mantle", augments={'Cap. Point+48%','HP+28','DEF+10',}},
+	    back="Null Shawl"
 	}
 
 	sets.Engaged.Standard = set_combine(sets.Engaged)
@@ -131,16 +144,12 @@ function get_sets()
 		feet="Nyame Sollerets",
 		ear1="Moonshade Earring",
 		ear2="Thrud Earring",
-		neck="Fotia Gorget",
-		waist="Fotia Belt"
+		neck="Republican Platinum Medal",
+		left_ring="Sroda Ring",
+		right_ring="Epaminondas's Ring",
+		waist="Sailfi Belt +1"
 	}
 
-	sets.WS["Savage Blade"] = set_combine(sets.WS, {
-		ear1="Moonshade Earring",
-		ear2="Ishvara Earring",
-		neck="Fotia Gorget",
-		waist="Fotia Belt"
-	})
 
 	sets.WS["Aeolian Edge"] = set_combine(sets.WS, {
 		ammo="Oshasha's Treatise",
